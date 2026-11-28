@@ -65,5 +65,31 @@ Translate names into {LANGUAGES[payload.target_language]}. Preserve original dis
             raise ValueError("Invalid structured output")
         parsed["items"] = parsed["items"][:40]
         return parsed
+    except HTTPException:
+        raise
     except Exception as exc:
-        raise HTTPException(502, f"AI menu analysis failed: {type(exc).__name__}") from exc
+        # Return safe, actionable error categories. Never expose API credentials or
+        # raw provider response bodies to browser clients.
+        status = getattr(exc, "status_code", None)
+        name = type(exc).__name__
+        if status == 401:
+            detail = "OpenAI rejected the API key (401). Check OPENAI_API_KEY in Render."
+        elif status == 403:
+            detail = "OpenAI access denied (403). Check project permissions and model access."
+        elif status == 429:
+            detail = "OpenAI rate limit or quota reached (429). Check API billing, credits and usage limits."
+        elif status == 400:
+            detail = "OpenAI rejected this request (400). Check image format and configured model."
+        elif status is not None and status >= 500:
+            detail = "OpenAI service temporarily unavailable. Retry the scan."
+        elif name in ("APITimeoutError", "TimeoutError"):
+            detail = "AI request timed out; retry or use a smaller image."
+        elif name == "APIConnectionError":
+            detail = "Unable to reach the OpenAI API. Try again later."
+        elif isinstance(exc, (json.JSONDecodeError, ValueError, KeyError)):
+            detail = "AI response could not be parsed into menu items. Retry the scan."
+        else:
+            detail = "AI request failed. Check Render service logs and OpenAI API billing."
+        # Details are deliberately non-sensitive. The exception is chained only
+        # on the server side, not returned as a raw error string.
+        raise HTTPException(502, detail) from exc
