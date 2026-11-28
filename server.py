@@ -31,6 +31,15 @@ def health():
 def home():
     return FileResponse(ROOT / "index.html")
 
+
+ASSET_FILES = {"favicon.ico", "favicon-16.png", "favicon-32.png", "favicon-64.png", "apple-touch-icon.png", "app-icon-1024.png", "menumate-wordmark.png"}
+
+@app.get("/{asset_name}", include_in_schema=False)
+def brand_asset(asset_name: str):
+    if asset_name not in ASSET_FILES:
+        raise HTTPException(status_code=404, detail="Not found")
+    return FileResponse(ROOT / asset_name)
+
 @app.post("/api/scan")
 def scan(payload: ScanPayload):
     if not os.getenv("OPENAI_API_KEY"):
