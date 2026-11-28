@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#f8f7f4" />
+  <meta name="description" content="MenuMate — Scan, understand and order confidently anywhere." />
+  <title>MenuMate — Eat without borders</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
+    :root{--ink:#192c27;--muted:#748079;--bg:#f8f7f4;--paper:#fff;--green:#195e49;--green2:#e2eee6;--line:#e9ebe7;--accent:#e5ab63;--shadow:0 14px 50px rgba(21,47,34,.08)}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font-family:'DM Sans',system-ui,-apple-system,sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer}button:disabled{cursor:not-allowed;opacity:.45}button:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid #dfad67;outline-offset:3px}a{color:inherit;text-decoration:none}
+    .shell{max-width:1180px;margin:auto;padding:0 28px}.header{height:80px;display:flex;justify-content:space-between;align-items:center;gap:16px}.logo{font:800 23px Manrope,sans-serif;letter-spacing:-1.3px;display:flex;gap:9px;align-items:center}.brand-icon{width:34px;height:34px;background:var(--green);border-radius:11px;display:grid;place-items:center;color:#fff;font-size:18px}.header-right{display:flex;align-items:center;gap:12px}.pill{border:1px solid var(--line);background:#fff;padding:10px 16px;border-radius:40px;color:var(--ink);font-size:13px;font-weight:700}.mini{font-size:12px;color:var(--muted)}.top-badge{color:var(--green);background:var(--green2);border-radius:100px;padding:8px 12px;font-size:12px;font-weight:800}
+    .hero{display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:55px;padding:63px 0 80px}.eyebrow{font-size:12px;letter-spacing:2.5px;font-weight:800;color:var(--green)}h1,h2,h3,p{margin-top:0}.hero h1{font:800 clamp(40px,5.7vw,78px)/1.08 Manrope,sans-serif;letter-spacing:-4.8px;margin:20px 0 23px}.hero h1 em{font-style:normal;color:var(--green)}.lead{font-size:17px;line-height:1.85;color:#62736a;max-width:510px}.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}.primary{background:var(--green);border:1px solid var(--green);color:white;border-radius:14px;padding:14px 22px;font-weight:800;box-shadow:0 7px 16px rgba(25,94,73,.12)}.secondary{background:#fff;border:1px solid #dfe4df;color:var(--ink);border-radius:14px;padding:14px 22px;font-weight:800}.hero-foot{display:flex;gap:22px;flex-wrap:wrap;margin-top:26px;color:#7b897f;font-size:12px;font-weight:600}.hero-foot span{display:flex;gap:7px;align-items:center}.check{color:#16845d}
+    .phone-stage{display:flex;justify-content:center;position:relative}.circle{position:absolute;width:425px;height:425px;background:#e9eee5;border-radius:50%;top:50%;left:50%;transform:translate(-50%,-50%)}.star{position:absolute;color:#dfa95e;font-size:33px;right:8%;top:8%}.phone{position:relative;background:#fff;width:330px;border:9px solid #253b33;border-radius:43px;padding:15px 14px 20px;box-shadow:0 23px 50px rgba(23,49,36,.18);transform:rotate(3deg)}.speaker{height:12px;width:83px;border-radius:20px;background:#253b33;margin:-14px auto 17px}.phone-top{display:flex;justify-content:space-between;color:#24382d;font-size:11px;font-weight:800;margin-bottom:16px}.phone-promo{background:#f2f5ed;border-radius:17px;padding:17px}.phone-promo b{font-size:16px}.phone-promo p{font-size:11px;color:#708177;margin:6px 0 0}.phone-tiles{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;margin-top:13px}.phone-dish{border:1px solid #edf0e9;border-radius:14px;padding:10px}.food-emoji{height:70px;border-radius:10px;background:#f5efe7;display:grid;place-items:center;font-size:40px}.phone-dish h4{font-size:12px;margin:9px 0 3px}.phone-dish small{font-size:10px;color:#869086}.phone-dish strong{display:block;font-size:13px;margin-top:7px;color:var(--green)}.phone-checkout{margin-top:13px;background:var(--green);color:#fff;border-radius:13px;padding:13px;display:flex;justify-content:space-between;font-size:12px;font-weight:700}
+    .features{padding:25px 0 78px}.section-eyebrow{text-align:center;font-size:12px;color:var(--green);font-weight:800;letter-spacing:2px}.section-head{text-align:center;font:800 clamp(27px,3.3vw,41px) Manrope,sans-serif;letter-spacing:-1.8px;margin:12px 0 12px}.section-sub{text-align:center;color:var(--muted);line-height:1.7;margin-bottom:31px}.features-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:15px}.feature{background:#fff;border:1px solid #eceeea;border-radius:21px;padding:22px;min-height:180px}.feat-icon{background:#f0f4eb;width:45px;height:45px;display:grid;place-items:center;font-size:22px;border-radius:14px}.feature h3{font-size:15px;margin:19px 0 8px}.feature p{font-size:12px;color:#748278;line-height:1.7;margin:0}
+    .workspace{background:#eef1eb;padding:77px 0 100px}.app-area{display:grid;grid-template-columns:310px 1fr;gap:23px;align-items:start}.sidebar,.panel{background:#fff;border:1px solid #e5e9e4;border-radius:23px;box-shadow:0 6px 30px rgba(38,57,38,.03)}.sidebar{padding:23px}.side-title{font-size:18px;font-weight:800;margin-bottom:5px}.side-help{color:var(--muted);font-size:12px;line-height:1.6}.drop{display:flex;flex-direction:column;justify-content:center;align-items:center;background:#f6f8f4;border:1.5px dashed #b6cdbf;border-radius:17px;margin:20px 0;padding:25px 15px;text-align:center;min-height:170px;transition:.2s}.drop.over{border-color:var(--green);background:#e3f0e7}.drop-icon{font-size:29px}.drop strong{font-size:13px;margin:9px 0}.drop small{color:var(--muted);font-size:11px}.file-input{display:none}.upload-label{display:inline-block;background:#fff;border:1px solid #d8e3d9;border-radius:10px;font-size:12px;font-weight:800;padding:9px 12px;margin-top:11px;cursor:pointer}.preview-image{max-width:100%;max-height:140px;border-radius:10px;object-fit:contain}.field{margin:19px 0}.field label{display:block;font-weight:800;font-size:12px;margin-bottom:8px}.select{width:100%;padding:12px;border:1px solid #e4e8e3;border-radius:11px;color:var(--ink);background:white;font-size:13px}.side-buttons{display:grid;gap:9px}.side-buttons button{width:100%}.status{font-size:11px;line-height:1.6;margin-top:12px;color:#718078}.status.error{color:#a33836}.status.good{color:#26734b}.sidebar-note{padding:15px 0 0;border-top:1px solid var(--line);margin-top:18px;color:#8b968d;font-size:11px;line-height:1.7}
+    [hidden]{display:none!important}
+    .panel{padding:25px;min-height:550px}.panel-head{display:flex;justify-content:space-between;align-items:start;gap:12px}.panel h2{font-size:24px;letter-spacing:-.8px;margin-bottom:5px}.panel-caption{font-size:12px;color:var(--muted)}.tabbar{background:#f4f6f3;display:flex;gap:5px;padding:5px;border-radius:13px;margin-top:25px}.tab{border:0;background:transparent;border-radius:10px;padding:12px 13px;font-size:12px;font-weight:800;color:#849088;flex:1}.tab.active{background:#fff;color:var(--green);box-shadow:0 2px 8px #0000000c}.toolbar{display:flex;justify-content:space-between;align-items:center;gap:9px;flex-wrap:wrap;margin:22px 0 18px}.toolbar b{font-size:14px}.small-badge{background:#e8f2ea;border-radius:20px;padding:7px 11px;color:var(--green);font-weight:700;font-size:10px}.dishes{display:grid;grid-template-columns:repeat(2,1fr);gap:13px}.dish{border:1px solid #edf0eb;border-radius:17px;padding:15px;display:flex;gap:12px;align-items:start}.dish-art{background:#f7f0e6;flex-shrink:0;width:68px;height:68px;display:grid;place-items:center;border-radius:13px;font-size:36px}.dish-content{flex:1;min-width:0}.dish h3{font-size:14px;margin:1px 0 4px}.original{font-size:11px;color:#799087}.description{color:#8b948c;line-height:1.5;font-size:11px;margin:7px 0}.price-row{display:flex;align-items:center;gap:6px;justify-content:space-between;flex-wrap:wrap;margin-top:10px}.price-row strong{color:var(--green);font-size:13px}.converted{font-size:10px;color:#879188}.qty{display:flex;align-items:center;gap:8px}.qty button{width:27px;height:27px;border:1px solid #e4eae3;background:#fff;border-radius:8px;color:var(--green);font-size:17px;line-height:1}.qty span{font-weight:800;font-size:12px;min-width:12px;text-align:center}
+    .order-summary{border-top:1px solid var(--line);padding-top:21px;margin-top:21px}.summary-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.sum-card{background:#f4f8f2;border-radius:15px;padding:17px}.sum-card label{font-size:10px;color:#839087;display:block;margin-bottom:7px}.sum-card strong{display:block;font-size:22px;letter-spacing:-.7px}.sum-card span{font-size:10px;color:#73817a}.bottom-actions{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-top:16px}.notice{font-size:10px;color:#839188;max-width:340px;line-height:1.7}
+    .order-item{border-bottom:1px solid var(--line);display:flex;justify-content:space-between;padding:16px 0;gap:12px}.order-item strong{font-size:15px}.order-item span{font-size:12px;color:var(--muted);display:block;margin-top:4px}.order-item>div:last-child{text-align:right;white-space:nowrap;font-size:13px}.waiter{background:#eef5ee;border-radius:19px;padding:22px;margin-top:20px}.waiter h3{font-size:21px;margin-bottom:5px}.waiter p{font-size:12px;color:#687e70;line-height:1.6}.waiter-row{background:#fff;padding:13px;border-radius:12px;margin-top:9px;font-size:16px;font-weight:700}.waiter-total{font-size:14px;font-weight:800;margin-top:15px}.speaking{background:#0c513d}.helper-text{background:#fff5e6;border-radius:12px;padding:13px;font-size:11px;line-height:1.6;color:#796442;margin-top:14px}.foot{padding:35px 0;display:flex;justify-content:space-between;gap:15px;align-items:center;font-size:12px;color:#7c8980}.empty{padding:60px 0;text-align:center;color:#85938a}.empty-icon{font-size:38px}.loading{opacity:.65;pointer-events:none}
+    @media(max-width:950px){.hero{grid-template-columns:1fr 1fr;gap:16px}.hero h1{letter-spacing:-2.8px}.circle{width:325px;height:325px}.phone{transform:rotate(2deg) scale(.86)}.features-grid{grid-template-columns:repeat(2,1fr)}.app-area{grid-template-columns:260px 1fr}.dishes{grid-template-columns:1fr}}
+    @media(max-width:650px){.shell{padding:0 17px}.header{height:69px}.logo{font-size:20px}.header-right .top-badge{display:none}.hero{display:block;padding:37px 0 25px}.hero h1{font-size:49px;letter-spacing:-3.3px}.lead{font-size:14px}.phone-stage{margin:25px 0 5px;height:420px}.phone{transform:scale(.84);transform-origin:top center}.circle{width:330px;height:330px;top:45%}.star{right:8%;top:1%}.features{padding:40px 0}.features-grid{gap:9px}.feature{padding:16px;min-height:157px}.feature p{font-size:11px}.feature h3{font-size:13px}.workspace{padding:48px 0}.app-area{display:block}.sidebar{margin-bottom:17px}.panel{padding:18px}.dishes{grid-template-columns:1fr}.panel h2{font-size:21px}.tab{font-size:11px;padding:11px 4px}.summary-grid{gap:9px}.sum-card strong{font-size:19px}.foot{flex-direction:column;text-align:center}}
+  </style>
+</head>
+<body>
+<header class="shell header"><a href="#top" class="logo"><span class="brand-icon">✳</span>MenuMate<span style="color:#67a588">.</span></a><div class="header-right"><span class="top-badge">✦ Built for explorers</span><a class="pill" href="#try">Try live demo ↗</a></div></header>
+<main id="top">
+<section class="shell hero"><div><div class="eyebrow">YOUR PASSPORT TO EVERY MENU</div><h1>Eat without<br><em>borders.</em></h1><p class="lead">See a menu. Understand every dish. Order with confidence. Your AI-powered dining companion for studying abroad and travelling the world.</p><div class="hero-actions"><a href="#try" class="primary">Try interactive demo →</a><a href="#features" class="secondary">Explore features</a></div><div class="hero-foot"><span><span class="check">✓</span> Original + translated menus</span><span><span class="check">✓</span> Real currency conversion</span><span><span class="check">✓</span> Waiter-ready ordering</span></div></div><div class="phone-stage"><div class="circle"></div><span class="star">✳</span><div class="phone" aria-label="MenuMate interface preview"><div class="speaker"></div><div class="phone-top"><span>9:41</span><span>◉ ▰ ▰</span></div><div class="phone-promo"><b>おいしい発見を 🍜</b><p>Discover your next favorite dish.</p></div><div class="phone-tiles"><div class="phone-dish"><div class="food-emoji">🍜</div><h4>Tonkotsu Ramen</h4><small>豚骨ラーメン</small><strong>¥980</strong></div><div class="phone-dish"><div class="food-emoji">🥟</div><h4>Pan-fried Gyoza</h4><small>焼き餃子</small><strong>¥450</strong></div></div><div class="phone-checkout"><span>View my order</span><span>2 items →</span></div></div></div></section>
+<section id="features" class="shell features"><div class="section-eyebrow">YOUR GLOBAL DINING COMPANION</div><h2 class="section-head">Everything you need, at the table.</h2><p class="section-sub">From the first photo to the final bill. No language barrier, no guesswork.</p><div class="features-grid"><div class="feature"><div class="feat-icon">📷</div><h3>Scan & translate</h3><p>Keep the original dish names right beside their translations.</p></div><div class="feature"><div class="feat-icon">🛒</div><h3>Tap to order</h3><p>Build an order with quantities and share it with your waiter.</p></div><div class="feature"><div class="feat-icon">💱</div><h3>Currency clarity</h3><p>Convert dish prices and totals using the latest available exchange rate.</p></div><div class="feature"><div class="feat-icon">🗣️</div><h3>Speak locally</h3><p>Show or read your order in the restaurant's original language.</p></div></div></section>
+<section id="try" class="workspace"><div class="shell"><div class="section-eyebrow">INTERACTIVE PROTOTYPE</div><h2 class="section-head">Your table, your language.</h2><p class="section-sub">Upload a menu photo to create your own translated, interactive menu.</p><div class="app-area">
+<aside class="sidebar"><div class="side-title">📸 Scan a menu</div><p class="side-help">Choose an image from your computer. Recognition starts automatically. Basic OCR works in the browser when the OCR library and language files can load. Choose the menu language for best speed.</p><div class="drop" id="drop"><div id="dropContent"><div class="drop-icon">▧</div><strong>Drag a menu image from your desktop</strong><small>JPG, PNG or WEBP · up to 8 MB</small></div><label class="upload-label" for="file">Import from computer</label><input type="file" class="file-input" id="file" accept="image/jpeg,image/png,image/webp" /></div><div class="field"><label for="ocrLanguage">Menu text language (for local recognition)</label><select class="select" id="ocrLanguage"><option value="eng">English (fastest)</option><option value="eng+jpn+chi_sim">English / Japanese / Chinese (large download)</option><option value="chi_sim+eng">简体中文 + English</option><option value="jpn+eng">日本語 + English</option><option value="kor+eng">한국어 + English</option><option value="fra+eng">Français + English</option><option value="spa+eng">Español + English</option></select></div><div class="field"><label for="language">Translate dishes into</label><select class="select" id="language"><option value="zh">🇨🇳 中文 (Chinese)</option><option value="en">🇺🇸 English</option><option value="ja">🇯🇵 日本語</option><option value="ko">🇰🇷 한국어</option><option value="fr">🇫🇷 Français</option><option value="es">🇪🇸 Español</option></select></div><div class="field"><label for="currency">Convert prices to</label><select class="select" id="currency"><option value="CAD">🇨🇦 CAD · Canadian Dollar</option><option value="CNY">🇨🇳 CNY · Chinese Yuan</option><option value="USD">🇺🇸 USD · US Dollar</option><option value="JPY">🇯🇵 JPY · Japanese Yen</option><option value="EUR">🇪🇺 EUR · Euro</option><option value="GBP">🇬🇧 GBP · British Pound</option><option value="KRW">🇰🇷 KRW · Korean Won</option><option value="AUD">🇦🇺 AUD · Australian Dollar</option></select></div><div class="side-buttons"><button id="scanBtn" class="primary">✦ Recognize photo again</button></div><div class="status" id="scanStatus" role="status">Choose a desktop photo to recognize automatically. Basic recognition runs in your browser.</div><p class="sidebar-note">🔒 Basic OCR runs inside your browser. Optional translation sends recognized dish text to a third-party service. For advanced AI, run your own API backend.</p></aside>
+<div class="panel"><div class="panel-head"><div><h2 id="menuTitle">Your menu will appear here</h2><div class="panel-caption" id="menuSubtitle">Upload a menu photo to begin</div></div><div class="small-badge" id="dishCount" hidden></div></div><div class="tabbar" id="menuTabs" role="tablist" hidden><button class="tab active" id="tabMenu" role="tab" aria-selected="true">🍽️ Menu</button><button class="tab" id="tabOrder" role="tab" aria-selected="false">🛍️ My order <span id="countBubble">(0)</span></button><button class="tab" id="tabWaiter" role="tab" aria-selected="false">💬 Waiter mode</button></div><div id="menuView"><div class="toolbar"><b>Choose your favorites</b><span class="small-badge">Original + translation</span></div><div class="dishes" id="dishes"></div><div class="order-summary" id="menuSummary" hidden><div class="summary-grid"><div class="sum-card"><label>Subtotal · original currency</label><strong id="nativeTotal">¥0</strong><span id="nativeCaption">Japanese Yen (JPY)</span></div><div class="sum-card"><label>Estimated in your currency</label><strong id="convertedTotal">C$0.00</strong><span id="rateCaption">Fetching latest available rate…</span></div></div><div class="bottom-actions"><span class="notice">Exchange rates are indicative; payment-provider rates, tax, tips and fees may differ.</span><button class="primary" id="viewOrder">View my order →</button></div></div></div><div id="orderView" hidden></div><div id="waiterView" hidden></div></div>
+</div></div></section>
+</main><footer class="shell foot"><div class="logo"><span class="brand-icon">✳</span>MenuMate.</div><span>Designed for students abroad and curious travelers · Prototype v1</span><span>Made to make every menu feel familiar.</span></footer>
+<script>
+(()=>{
+'use strict';
+const langNames={zh:'Chinese',en:'English',ja:'Japanese',ko:'Korean',fr:'French',es:'Spanish'};
+const symbols={JPY:'¥',CAD:'C$',CNY:'¥',USD:'US$',EUR:'€',GBP:'£',KRW:'₩',AUD:'A$'};
+let activeFile=null,scanning=false,scanSequence=0;
+let menu={title:'',original_language:'',currency:'',items:[]},selected={},tab='menu',imageData=null,rate=null,rateDate=null,fxStatus='Waiting for menu';
+const $=id=>document.getElementById(id),escape=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const native=()=>menu.currency||'JPY',target=()=>$('currency').value,lang=()=>$('language').value;
+const format=(n,c)=>`${symbols[c]||c+' '}${Number(n||0).toLocaleString('en-US',{minimumFractionDigits:['JPY','KRW'].includes(c)?0:2,maximumFractionDigits:['JPY','KRW'].includes(c)?0:2})}`;
+const count=()=>menu.items.reduce((n,item)=>n+(selected[item.id]||0),0);
+const total=()=>menu.items.reduce((n,item)=>n+Number(item.price||0)*(selected[item.id]||0),0);
+const translated=(d)=>d.translations?.[lang()]||d.translations?.en||d.original;
+const description=(d)=>d.descriptions?.[lang()]||d.descriptions?.en||'';
+const line=(item)=>`<article class="dish"><div class="dish-art">${escape(item.emoji||'🍽️')}</div><div class="dish-content"><h3>${escape(translated(item))}</h3><div class="original">${escape(item.original)}</div><p class="description">${escape(description(item))}</p><div class="price-row"><div><strong>${format(item.price,native())}</strong><div class="converted">${rate!==null?'≈ '+format(item.price*rate,target()):'Conversion pending'}</div></div><div class="qty"><button type="button" aria-label="Remove one" data-id="${escape(item.id)}" data-delta="-1">−</button><span>${selected[item.id]||0}</span><button type="button" aria-label="Add one" data-id="${escape(item.id)}" data-delta="1">+</button></div></div></div></article>`;
+function render(){
+ const hasMenu=menu.items.length>0;
+ $('menuTabs').hidden=!hasMenu;$('dishCount').hidden=!hasMenu;$('menuSummary').hidden=!hasMenu;
+ $('menuTitle').textContent=hasMenu?(menu.title||'Scanned menu'):'Your menu will appear here';
+ $('menuSubtitle').textContent=hasMenu?`Original language: ${menu.original_language||'Auto-detected'} · ${native()}`:'Upload a menu photo to begin';
+ $('dishCount').textContent=`${menu.items.length} DISHES`;$('countBubble').textContent=`(${count()})`;
+ $('dishes').innerHTML=hasMenu?menu.items.map(line).join(''):'<div class="empty"><div class="empty-icon">📷</div><h3>No menu uploaded yet</h3><p>Choose a photo on the left. We’ll recognize the dishes and prices, then build your menu here automatically.</p></div>';
+ $('nativeTotal').textContent=format(total(),native());$('nativeCaption').textContent=native();
+ $('convertedTotal').textContent=rate===null?'—':format(total()*rate,target());$('rateCaption').textContent=rate===null?fxStatus:(`1 ${native()} = ${rate.toFixed(6)} ${target()} · ${rateDate||'Latest'}`);
+ const orders=menu.items.filter(d=>(selected[d.id]||0)>0);
+ $('orderView').innerHTML=orders.length?`<div class="toolbar"><b>Your selection · ${count()} item(s)</b><span class="small-badge">Ready to share</span></div>${orders.map(d=>`<div class="order-item"><div><strong>${escape(translated(d))}</strong><span>${escape(d.original)}</span></div><div><b>× ${selected[d.id]}</b><span>${format(d.price*selected[d.id],native())}</span></div></div>`).join('')}<div class="order-summary"><div class="summary-grid"><div class="sum-card"><label>Order subtotal</label><strong>${format(total(),native())}</strong></div><div class="sum-card"><label>Estimated conversion</label><strong>${rate!==null?format(total()*rate,target()):'—'}</strong><span>${escape(rateDate||fxStatus)}</span></div></div><div class="helper-text">Taxes, service fees, tips and individual payment-provider exchange rates are not included in the subtotal.</div><div class="bottom-actions"><button class="secondary" id="editOrder">← Continue browsing</button><button class="primary" id="goWaiter">Show waiter mode →</button></div></div>`:`<div class="empty"><div class="empty-icon">🛍️</div><h3>Nothing in your basket yet</h3><p>Choose dishes from the menu to build your order.</p><button class="secondary" id="editOrder">Explore menu</button></div>`;
+ $('waiterView').innerHTML=orders.length?`<div class="waiter"><div style="font-size:12px;font-weight:800;color:#5e816e">SHOW THIS SCREEN TO YOUR WAITER</div><h3>I'd like to order these, please.</h3><p>Below are the exact original menu names. You can also play a spoken order in the restaurant's language.</p>${orders.map(d=>`<div class="waiter-row">${escape(d.original)} <span style="float:right">× ${selected[d.id]}</span><div style="clear:both;font-size:11px;color:#8a9b8c;font-weight:500;margin-top:4px">${escape(translated(d))}</div></div>`).join('')}<div class="waiter-total">Total / 小计 · ${format(total(),native())}</div><div class="bottom-actions"><button class="primary" id="speak">🔊 Read the order aloud</button><button class="secondary" id="copy">📋 Copy original order</button></div></div><div class="helper-text">The original dish names are shown to avoid changing the restaurant's terminology. Please confirm any substitutions or allergies directly with staff.</div>`:`<div class="empty"><div class="empty-icon">💬</div><h3>Your waiter card is empty</h3><p>Pick a few dishes to start.</p><button class="secondary" id="editOrder">Browse menu</button></div>`;
+ for(let name of ['menu','order','waiter']){$('tab'+name[0].toUpperCase()+name.slice(1)).classList.toggle('active',tab===name);$('tab'+name[0].toUpperCase()+name.slice(1)).setAttribute('aria-selected',String(tab===name));$(name+'View').hidden=tab!==name;}
+}
+async function fx(){rate=null;rateDate=null;fxStatus='Loading latest rate…';render();if(native()===target()){rate=1;rateDate='Same currency';render();return;}try{const response=await fetch(`https://open.er-api.com/v6/latest/${encodeURIComponent(native())}`);if(!response.ok)throw Error('Exchange rate unavailable');const data=await response.json();if(data.result!=='success'||!Number.isFinite(data.rates?.[target()]))throw Error('Currency pair unavailable');rate=data.rates[target()];rateDate='Updated '+(data.time_last_update_utc||'recently').replace(' 00:00:01 +0000',' UTC');fxStatus='';render();}catch(e){fxStatus='Rate unavailable. Check internet connection.';render();}}
+function setTab(name){if(!menu.items.length)return;tab=name;render()}
+
+function statusText(text,kind=''){const el=$('scanStatus');el.textContent=text;el.className='status '+kind;}
+function guessCurrency(raw){if(/(?:¥|￥|円|JPY)/.test(raw))return 'JPY';if(/(?:₩|원|KRW)/.test(raw))return 'KRW';if(/(?:€|EUR)/.test(raw))return 'EUR';if(/(?:£|GBP)/.test(raw))return 'GBP';if(/(?:元|人民币|RMB|CNY)/.test(raw))return 'CNY';if(/(?:CAD|C\$)/i.test(raw))return 'CAD';return 'USD';}
+function guessLanguage(text){if(/[ぁ-ゟ゠-ヿ]/.test(text))return 'Japanese';if(/[가-힣]/.test(text))return 'Korean';if(/[一-龯]/.test(text))return 'Chinese';if(/[éèêàùçœ]/i.test(text))return 'French';return 'English';}
+function textToItems(raw){
+  const lines=raw.split(/\r?\n/).map(s=>s.trim()).filter(s=>s.length>1);
+  let items=[];
+  for(let i=0;i<lines.length;i++){
+    const clean=lines[i].replace(/[·•]{2,}/g,' ');
+    // Price must be near the end; no invented costs for OCR-only recognition.
+    const match=clean.match(/^(.*?)[\s.·–—:-]*((?:C\$|US\$|A\$|[$€£¥￥₩])?\s*\d{1,5}(?:[,.]\d{2})?)\s*(?:円|元|원)?$/);
+    if(!match)continue;
+    let name=match[1].trim().replace(/^[\-•·\s]+|[\-•·\s]+$/g,'');
+    if(!name && i>0 && !/\d/.test(lines[i-1]))name=lines[i-1];
+    if(!name || name.length<2 || name.length>100 || !/[A-Za-z\u3040-\u30ff\u3400-\u9fff\uac00-\ud7af]/.test(name))continue;
+    const digits=match[2].replace(/[^0-9.,]/g,'');
+    const price=Number(digits.includes(',')&&!digits.includes('.')?digits.replace(/,/g,''):digits.replace(/,/g,''));
+    if(!Number.isFinite(price)||price<=0)continue;
+    if(items.some(x=>x.original===name&&x.price===price))continue;
+    items.push({id:'ocr-'+items.length,original:name,price,translations:{},descriptions:{en:'Basic OCR result — verify against the photo.'},emoji:'🍽️'});
+    if(items.length>=40)break;
+  }
+  return items;
+}
+function withTimeout(promise,ms,message){
+  let timer;
+  return Promise.race([promise,new Promise((_,reject)=>{timer=setTimeout(()=>reject(new Error(message)),ms);})])
+    .finally(()=>clearTimeout(timer));
+}
+async function loadOCR(){
+  if(window.Tesseract)return;
+  if(window.ocrScriptPromise)return withTimeout(window.ocrScriptPromise,12000,'OCR library download timed out. Check your network or try another browser.');
+  window.ocrScriptPromise=new Promise((resolve,reject)=>{
+    const el=document.createElement('script');
+    el.src='https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js';
+    el.onload=()=>window.Tesseract?resolve():reject(new Error('OCR library did not initialize.'));
+    el.onerror=()=>reject(new Error('OCR library failed to download. Check internet access or browser extensions.'));
+    document.head.appendChild(el);
+  });
+  try{await withTimeout(window.ocrScriptPromise,12000,'OCR library download timed out. Check your network.');}
+  catch(e){window.ocrScriptPromise=null;throw e;}
+}
+async function localScan(sequence){
+  statusText('Loading OCR engine… (first scan may download a language model)');
+  await loadOCR();
+  if(sequence!==scanSequence)return;
+  const languages=$('ocrLanguage').value;
+  let worker=null,raw='';
+  const recognizeTask=(async()=>{
+    worker=await Tesseract.createWorker(languages,1,{logger:m=>{
+      if(sequence!==scanSequence)return;
+      if(m.status==='recognizing text')statusText('Recognizing text… '+Math.round((m.progress||0)*100)+'%');
+      else if(m.status)statusText('OCR: '+m.status+' (the first download can take longer)');
+    }});
+    if(sequence!==scanSequence)return '';
+    const result=await worker.recognize(imageData);
+    return result.data.text||'';
+  })();
+  try{
+    raw=await withTimeout(recognizeTask,45000,'Recognition timed out after 45 seconds. Select one menu language (English is fastest), use a smaller/sharper image, or connect the AI backend.');
+  }finally{
+    // Do not wait for worker cleanup: an interrupted worker can itself be stalled.
+    if(worker)worker.terminate().catch(()=>{});
+    else recognizeTask.then(()=>worker?.terminate().catch(()=>{})).catch(()=>{});
+  }
+  if(sequence!==scanSequence)return;
+  const items=textToItems(raw);
+  if(!items.length)throw new Error('OCR finished, but could not identify priced dishes. Try a clearer image or select the correct menu language.');
+  const currency=guessCurrency(raw);
+  menu={title:'Imported menu · Basic OCR',original_language:guessLanguage(raw),currency,items};selected={};tab='menu';render();fx();
+  statusText(`Recognized ${items.length} priced item(s). Review names, prices and currency. Translation will run separately.`,'good');
+  // Translation is optional and must not block ending the recognition spinner.
+  tryTranslate(items).catch(()=>statusText('Text recognized. Online translation is unavailable; original menu is shown.','good'));
+}
+async function tryTranslate(items){
+  // This optional public translation service may limit requests or block browsers.
+  // OCR extraction and ordering remain useful if translation is unavailable.
+  const locale=lang(),source=({Japanese:'ja',Chinese:'zh-CN',Korean:'ko',French:'fr',Spanish:'es',English:'en'})[menu.original_language]||'en';
+  const dest=({zh:'zh-CN',en:'en',ja:'ja',ko:'ko',fr:'fr',es:'es'})[locale]||'en';
+  if(source===dest){for(const item of items)item.translations[locale]=item.original;render();statusText(`Recognized ${items.length} dish(es). Original and target language match. Check the photo for accuracy.`,'good');return;}
+  let translatedCount=0;
+  for(const item of items.slice(0,8)){
+    try{
+      const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),4000);
+      let data;
+      try{const response=await fetch(`https://api.mymemory.translated.net/get?q=${encodeURIComponent(item.original)}&langpair=${encodeURIComponent(source+'|'+dest)}`,{signal:controller.signal});if(!response.ok)throw Error('Translation service unavailable');data=await response.json();}finally{clearTimeout(timeout)}
+      if(data.responseStatus===200&&typeof data.responseData?.translatedText==='string'){
+        item.translations[locale]=data.responseData.translatedText;translatedCount++;
+      }
+    }catch(e){break;}
+  }
+  render();statusText(translatedCount?`Recognized ${items.length} item(s); translated ${translatedCount} with a public online service. Check all dish names, translations, prices and currency.`:`Recognized ${items.length} item(s), but translation service was unavailable. Original text remains selectable. For reliable AI translation, connect the backend.`,'good');
+}
+function setFile(file){
+ if(!file)return;
+ if(scanning){statusText('A scan is already running. Please retry when it finishes.');return;}
+ if(!/^image\/(jpeg|png|webp)$/.test(file.type)||file.size>8*1024*1024){statusText('Please choose a JPG, PNG or WEBP under 8 MB.','error');return;}
+ activeFile=file;
+ menu={title:'',original_language:'',currency:'',items:[]};selected={};rate=null;rateDate=null;tab='menu';render();
+ const reader=new FileReader();reader.onload=()=>{imageData=reader.result;$('dropContent').innerHTML=`<img class="preview-image" alt="Selected menu preview" src="${imageData}"><strong>${escape(file.name)}</strong>`;statusText('Image imported. Starting recognition…');scan();};reader.readAsDataURL(file);
+}
+async function scan(){
+ if(scanning)return;
+ if(!imageData){statusText('Choose a photo from your computer first.','error');return;}
+ scanning=true;const sequence=++scanSequence;const btn=$('scanBtn');btn.disabled=true;btn.textContent='Recognizing…';
+ try{
+   // Prefer configured AI backend when site is served locally/online.
+   let usedBackend=false;
+   if(location.protocol!=='file:'){
+     try{
+       const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),8000);
+       let response;try{response=await fetch('/api/scan',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({image:imageData,target_language:lang()}),signal:controller.signal});}finally{clearTimeout(timer)}
+       if(response.headers.get('content-type')?.includes('application/json')){
+         const data=await response.json();
+         if(response.ok&&Array.isArray(data.items)){
+           menu={title:data.title||'Imported menu',original_language:data.original_language||'Auto-detected',currency:data.currency||'USD',items:data.items.map((d,i)=>({id:'ai-'+i,original:d.original||'',translations:d.translations||{},descriptions:d.descriptions||{},price:Number(d.price)||0,emoji:'🍽️'}))};
+           selected={};statusText(`AI recognized ${menu.items.length} item(s). Confirm every dish and price against the photo.`,'good');setTab('menu');fx();usedBackend=true;
+         }
+       }
+     }catch(e){/* Fall back to in-browser recognition */}
+   }
+   if(!usedBackend)await localScan(sequence);
+ }catch(e){statusText(e.message||'Unable to recognize image. Try again with a clearer photo.','error');}
+ finally{scanning=false;btn.disabled=false;btn.textContent='✦ Recognize photo again';}
+}
+function speak(){let text=menu.items.filter(d=>selected[d.id]>0).map(d=>`${d.original} ${selected[d.id]}`).join('、');if(!window.speechSynthesis){alert('This browser does not support speech synthesis.');return;}const speech=new SpeechSynthesisUtterance(text);speech.lang=({Japanese:'ja-JP',Chinese:'zh-CN',English:'en-US',Korean:'ko-KR',French:'fr-FR',Spanish:'es-ES'})[menu.original_language]||'en-US';speech.rate=.78;window.speechSynthesis.cancel();window.speechSynthesis.speak(speech);}
+$('dishes').addEventListener('click',e=>{let button=e.target.closest('[data-id]');if(!button)return;let id=button.dataset.id,delta=Number(button.dataset.delta);selected[id]=Math.max(0,(selected[id]||0)+delta);render()});
+$('tabMenu').addEventListener('click',()=>setTab('menu'));
+$('tabOrder').addEventListener('click',()=>setTab('order'));
+$('tabWaiter').addEventListener('click',()=>setTab('waiter'));
+$('viewOrder').addEventListener('click',()=>setTab('order'));
+$('orderView').addEventListener('click',e=>{if(e.target.closest('#editOrder'))setTab('menu');if(e.target.closest('#goWaiter'))setTab('waiter')});
+$('waiterView').addEventListener('click',async e=>{if(e.target.closest('#editOrder'))setTab('menu');if(e.target.closest('#speak'))speak();if(e.target.closest('#copy')){const text=menu.items.filter(d=>selected[d.id]>0).map(d=>`${d.original} × ${selected[d.id]}`).join('\n');try{await navigator.clipboard.writeText(text);alert('Order copied!');}catch(e){alert(text)}}});
+$('language').addEventListener('change',()=>{render();if(menu.title==='Imported menu · Basic OCR')tryTranslate(menu.items);});
+$('currency').addEventListener('change',()=>{if(menu.items.length)fx();});
+
+$('scanBtn').addEventListener('click',scan);
+$('file').addEventListener('change',e=>setFile(e.target.files[0]));
+$('drop').addEventListener('dragover',e=>{e.preventDefault();$('drop').classList.add('over')});
+$('drop').addEventListener('dragleave',()=>$('drop').classList.remove('over'));
+$('drop').addEventListener('drop',e=>{e.preventDefault();$('drop').classList.remove('over');setFile(e.dataTransfer.files[0])});
+render();
+})()
+</script>
+</body></html>
