@@ -29,7 +29,7 @@
 <section class="shell hero"><div><div class="eyebrow">YOUR PASSPORT TO EVERY MENU</div><h1>Eat without<br><em>borders.</em></h1><p class="lead">See a menu. Understand every dish. Order with confidence. Your AI-powered dining companion for studying abroad and travelling the world.</p><div class="hero-actions"><a href="#try" class="primary">Try interactive demo →</a><a href="#features" class="secondary">Explore features</a></div><div class="hero-foot"><span><span class="check">✓</span> Original + translated menus</span><span><span class="check">✓</span> Real currency conversion</span><span><span class="check">✓</span> Waiter-ready ordering</span></div></div><div class="phone-stage"><div class="circle"></div><span class="star">✳</span><div class="phone" aria-label="MenuMate interface preview"><div class="speaker"></div><div class="phone-top"><span>9:41</span><span>◉ ▰ ▰</span></div><div class="phone-promo"><b>おいしい発見を 🍜</b><p>Discover your next favorite dish.</p></div><div class="phone-tiles"><div class="phone-dish"><div class="food-emoji">🍜</div><h4>Tonkotsu Ramen</h4><small>豚骨ラーメン</small><strong>¥980</strong></div><div class="phone-dish"><div class="food-emoji">🥟</div><h4>Pan-fried Gyoza</h4><small>焼き餃子</small><strong>¥450</strong></div></div><div class="phone-checkout"><span>View my order</span><span>2 items →</span></div></div></div></section>
 <section id="features" class="shell features"><div class="section-eyebrow">YOUR GLOBAL DINING COMPANION</div><h2 class="section-head">Everything you need, at the table.</h2><p class="section-sub">From the first photo to the final bill. No language barrier, no guesswork.</p><div class="features-grid"><div class="feature"><div class="feat-icon">📷</div><h3>Scan & translate</h3><p>Keep the original dish names right beside their translations.</p></div><div class="feature"><div class="feat-icon">🛒</div><h3>Tap to order</h3><p>Build an order with quantities and share it with your waiter.</p></div><div class="feature"><div class="feat-icon">💱</div><h3>Currency clarity</h3><p>Convert dish prices and totals using the latest available exchange rate.</p></div><div class="feature"><div class="feat-icon">🗣️</div><h3>Speak locally</h3><p>Show or read your order in the restaurant's original language.</p></div></div></section>
 <section id="try" class="workspace"><div class="shell"><div class="section-eyebrow">INTERACTIVE PROTOTYPE</div><h2 class="section-head">Your table, your language.</h2><p class="section-sub">Upload a menu photo to create your own translated, interactive menu.</p><div class="app-area">
-<aside class="sidebar"><div class="side-title">📸 Scan a menu</div><p class="side-help">Choose an image from your computer. Recognition starts automatically. Basic OCR works in the browser when the OCR library and language files can load. Choose the menu language for best speed.</p><div class="drop" id="drop"><div id="dropContent"><div class="drop-icon">▧</div><strong>Drag a menu image from your desktop</strong><small>JPG, PNG or WEBP · up to 8 MB</small></div><label class="upload-label" for="file">Import from computer</label><input type="file" class="file-input" id="file" accept="image/jpeg,image/png,image/webp" /></div><div class="field"><label for="ocrLanguage">Menu text language (for local recognition)</label><select class="select" id="ocrLanguage"><option value="eng">English (fastest)</option><option value="eng+jpn+chi_sim">English / Japanese / Chinese (large download)</option><option value="chi_sim+eng">简体中文 + English</option><option value="jpn+eng">日本語 + English</option><option value="kor+eng">한국어 + English</option><option value="fra+eng">Français + English</option><option value="spa+eng">Español + English</option></select></div><div class="field"><label for="language">Translate dishes into</label><select class="select" id="language"><option value="zh">🇨🇳 中文 (Chinese)</option><option value="en">🇺🇸 English</option><option value="ja">🇯🇵 日本語</option><option value="ko">🇰🇷 한국어</option><option value="fr">🇫🇷 Français</option><option value="es">🇪🇸 Español</option></select></div><div class="field"><label for="currency">Convert prices to</label><select class="select" id="currency"><option value="CAD">🇨🇦 CAD · Canadian Dollar</option><option value="CNY">🇨🇳 CNY · Chinese Yuan</option><option value="USD">🇺🇸 USD · US Dollar</option><option value="JPY">🇯🇵 JPY · Japanese Yen</option><option value="EUR">🇪🇺 EUR · Euro</option><option value="GBP">🇬🇧 GBP · British Pound</option><option value="KRW">🇰🇷 KRW · Korean Won</option><option value="AUD">🇦🇺 AUD · Australian Dollar</option></select></div><div class="side-buttons"><button id="scanBtn" class="primary">✦ Recognize photo again</button></div><div class="status" id="scanStatus" role="status">Choose a desktop photo to recognize automatically. Basic recognition runs in your browser.</div><p class="sidebar-note">🔒 Basic OCR runs inside your browser. Optional translation sends recognized dish text to a third-party service. For advanced AI, run your own API backend.</p></aside>
+<aside class="sidebar"><div class="side-title">📸 Scan a menu</div><p class="side-help">Choose an image from your computer. Recognition starts automatically. AI recognition is preferred when configured. Basic OCR is a limited fallback and may miss dishes or misread prices. Choose the menu language for best speed.</p><div class="drop" id="drop"><div id="dropContent"><div class="drop-icon">▧</div><strong>Drag a menu image from your desktop</strong><small>JPG, PNG or WEBP · up to 8 MB</small></div><label class="upload-label" for="file">Import from computer</label><input type="file" class="file-input" id="file" accept="image/jpeg,image/png,image/webp" /></div><div class="field"><label for="ocrLanguage">Menu text language (for local recognition)</label><select class="select" id="ocrLanguage"><option value="eng">English (fastest)</option><option value="eng+jpn+chi_sim">English / Japanese / Chinese (large download)</option><option value="chi_sim+eng">简体中文 + English</option><option value="jpn+eng">日本語 + English</option><option value="kor+eng">한국어 + English</option><option value="fra+eng">Français + English</option><option value="spa+eng">Español + English</option></select></div><div class="field"><label for="language">Translate dishes into</label><select class="select" id="language"><option value="zh">🇨🇳 中文 (Chinese)</option><option value="en">🇺🇸 English</option><option value="ja">🇯🇵 日本語</option><option value="ko">🇰🇷 한국어</option><option value="fr">🇫🇷 Français</option><option value="es">🇪🇸 Español</option></select></div><div class="field"><label for="currency">Convert prices to</label><select class="select" id="currency"><option value="CAD">🇨🇦 CAD · Canadian Dollar</option><option value="CNY">🇨🇳 CNY · Chinese Yuan</option><option value="USD">🇺🇸 USD · US Dollar</option><option value="JPY">🇯🇵 JPY · Japanese Yen</option><option value="EUR">🇪🇺 EUR · Euro</option><option value="GBP">🇬🇧 GBP · British Pound</option><option value="KRW">🇰🇷 KRW · Korean Won</option><option value="AUD">🇦🇺 AUD · Australian Dollar</option></select></div><div class="side-buttons"><button id="scanBtn" class="primary">✦ Recognize photo again</button></div><div class="status" id="scanStatus" role="status">Choose a desktop photo to recognize automatically. Basic recognition runs in your browser.</div><p class="sidebar-note">🔒 Basic OCR runs inside your browser. Optional translation sends recognized dish text to a third-party service. For advanced AI, run your own API backend.</p></aside>
 <div class="panel"><div class="panel-head"><div><h2 id="menuTitle">Your menu will appear here</h2><div class="panel-caption" id="menuSubtitle">Upload a menu photo to begin</div></div><div class="small-badge" id="dishCount" hidden></div></div><div class="tabbar" id="menuTabs" role="tablist" hidden><button class="tab active" id="tabMenu" role="tab" aria-selected="true">🍽️ Menu</button><button class="tab" id="tabOrder" role="tab" aria-selected="false">🛍️ My order <span id="countBubble">(0)</span></button><button class="tab" id="tabWaiter" role="tab" aria-selected="false">💬 Waiter mode</button></div><div id="menuView"><div class="toolbar"><b>Choose your favorites</b><span class="small-badge">Original + translation</span></div><div class="dishes" id="dishes"></div><div class="order-summary" id="menuSummary" hidden><div class="summary-grid"><div class="sum-card"><label>Subtotal · original currency</label><strong id="nativeTotal">¥0</strong><span id="nativeCaption">Japanese Yen (JPY)</span></div><div class="sum-card"><label>Estimated in your currency</label><strong id="convertedTotal">C$0.00</strong><span id="rateCaption">Fetching latest available rate…</span></div></div><div class="bottom-actions"><span class="notice">Exchange rates are indicative; payment-provider rates, tax, tips and fees may differ.</span><button class="primary" id="viewOrder">View my order →</button></div></div></div><div id="orderView" hidden></div><div id="waiterView" hidden></div></div>
 </div></div></section>
 </main><footer class="shell foot"><div class="logo"><span class="brand-icon">✳</span>MenuMate.</div><span>Designed for students abroad and curious travelers · Prototype v1</span><span>Made to make every menu feel familiar.</span></footer>
@@ -68,25 +68,74 @@ function setTab(name){if(!menu.items.length)return;tab=name;render()}
 function statusText(text,kind=''){const el=$('scanStatus');el.textContent=text;el.className='status '+kind;}
 function guessCurrency(raw){if(/(?:¥|￥|円|JPY)/.test(raw))return 'JPY';if(/(?:₩|원|KRW)/.test(raw))return 'KRW';if(/(?:€|EUR)/.test(raw))return 'EUR';if(/(?:£|GBP)/.test(raw))return 'GBP';if(/(?:元|人民币|RMB|CNY)/.test(raw))return 'CNY';if(/(?:CAD|C\$)/i.test(raw))return 'CAD';return 'USD';}
 function guessLanguage(text){if(/[ぁ-ゟ゠-ヿ]/.test(text))return 'Japanese';if(/[가-힣]/.test(text))return 'Korean';if(/[一-龯]/.test(text))return 'Chinese';if(/[éèêàùçœ]/i.test(text))return 'French';return 'English';}
+function createOCRItem(name,price,index){
+  return {id:'ocr-'+index,original:name,price,translations:{},descriptions:{en:'Basic OCR extraction. Verify the dish and price against the original photo.'},emoji:'🍽️'};
+}
+function validOCRName(s){
+  return s.length>=3&&s.length<=85&&/[A-Za-z\u3040-\u30ff\u3400-\u9fff\uac00-\ud7af]/.test(s)
+    && !/^(ANTIPASTI|STARTERS|MAINS|DESSERTS|DRINKS|MENU|PRICE|APPETIZERS|ENTREES|SIDES)(\s*\/.*)?$/i.test(s);
+}
+function parseOCRPrice(text){
+  const t=text.trim().replace(/\s+/g,'');
+  if(!/^(?:(?:US|CA|AU)\$|[$€£¥￥₩])?\d{1,5}(?:[.,]\d{2})?$/.test(t))return null;
+  let numeric=t.replace(/[^\d.,]/g,'');
+  if(/,\d{2}$/.test(numeric)&&!numeric.includes('.'))numeric=numeric.replace(',','.');
+  else numeric=numeric.replace(/,/g,'');
+  const n=Number(numeric);
+  return Number.isFinite(n)&&n>0?n:null;
+}
 function textToItems(raw){
-  const lines=raw.split(/\r?\n/).map(s=>s.trim()).filter(s=>s.length>1);
-  let items=[];
-  for(let i=0;i<lines.length;i++){
-    const clean=lines[i].replace(/[·•]{2,}/g,' ');
-    // Price must be near the end; no invented costs for OCR-only recognition.
-    const match=clean.match(/^(.*?)[\s.·–—:-]*((?:C\$|US\$|A\$|[$€£¥￥₩])?\s*\d{1,5}(?:[,.]\d{2})?)\s*(?:円|元|원)?$/);
-    if(!match)continue;
-    let name=match[1].trim().replace(/^[\-•·\s]+|[\-•·\s]+$/g,'');
-    if(!name && i>0 && !/\d/.test(lines[i-1]))name=lines[i-1];
-    if(!name || name.length<2 || name.length>100 || !/[A-Za-z\u3040-\u30ff\u3400-\u9fff\uac00-\ud7af]/.test(name))continue;
-    const digits=match[2].replace(/[^0-9.,]/g,'');
-    const price=Number(digits.includes(',')&&!digits.includes('.')?digits.replace(/,/g,''):digits.replace(/,/g,''));
-    if(!Number.isFinite(price)||price<=0)continue;
-    if(items.some(x=>x.original===name&&x.price===price))continue;
-    items.push({id:'ocr-'+items.length,original:name,price,translations:{},descriptions:{en:'Basic OCR result — verify against the photo.'},emoji:'🍽️'});
-    if(items.length>=40)break;
+  // Conservative fallback: do not assign a price from an unrelated line.
+  const lines=raw.split(/\r?\n/).map(s=>s.trim()).filter(Boolean),items=[];
+  for(const line of lines){
+    const m=line.match(/^(.+?)\s+(?:(?:US|CA|AU)\$|[$€£¥￥₩])?\s*(\d{1,5}(?:[.,]\d{2})?)\s*$/);
+    if(!m)continue;
+    const name=m[1].trim(),price=parseOCRPrice(m[2]);
+    if(!validOCRName(name)||price===null||items.some(i=>i.original===name))continue;
+    items.push(createOCRItem(name,price,items.length));
   }
-  return items;
+  return items.slice(0,40);
+}
+function spatialOCRItems(tsv){
+  if(typeof tsv!=='string'||!tsv.includes('left\ttop'))return [];
+  const rows=tsv.trim().split(/\r?\n/);const hdr=rows.shift().split('\t');
+  const col=k=>hdr.indexOf(k);const required=['level','page_num','block_num','par_num','line_num','left','top','width','height','text'];
+  if(required.some(k=>col(k)<0))return [];
+  const groups=new Map();let imageWidth=0;
+  for(const row of rows){
+    const parts=row.split('\t');if(+parts[col('level')]!==5)continue;
+    const text=parts.slice(col('text')).join(' ').trim();if(!text)continue;
+    const left=+parts[col('left')],top=+parts[col('top')],width=+parts[col('width')],height=+parts[col('height')];
+    if(![left,top,width,height].every(Number.isFinite))continue;
+    imageWidth=Math.max(imageWidth,left+width);
+    const key=['page_num','block_num','par_num','line_num'].map(k=>parts[col(k)]).join(':');
+    const group=groups.get(key)||{words:[],left:Infinity,top:Infinity,right:0,bottom:0};
+    group.words.push({text,left,top,width,height});group.left=Math.min(group.left,left);group.top=Math.min(group.top,top);group.right=Math.max(group.right,left+width);group.bottom=Math.max(group.bottom,top+height);groups.set(key,group);
+  }
+  if(!groups.size)return [];
+  const lines=[...groups.values()].map(g=>({...g,text:g.words.sort((a,b)=>a.left-b.left).map(w=>w.text).join(' ').replace(/\s+/g,' ').trim(),height:g.bottom-g.top,cy:(g.top+g.bottom)/2})).sort((a,b)=>a.cy-b.cy);
+  const prices=[];const titles=[];
+  for(const l of lines){
+    // Prices occupy a separate column in many printed menus.
+    const price=parseOCRPrice(l.text);
+    if(price!==null&&l.left>imageWidth*.64){prices.push({...l,price});continue;}
+    let name=l.text.replace(/^[•\- ]+|[•\- ]+$/g,'').trim();
+    // Printed dish headers are usually all-caps with no sentence punctuation.
+    const letters=name.replace(/[^A-Za-z]/g,'');
+    const caps=letters.length===0||letters===letters.toUpperCase();
+    if(l.left<imageWidth*.72&&validOCRName(name)&&caps&&!/[.!?]$/.test(name)&&name.split(/\s+/).length<=8){titles.push({...l,name});}
+  }
+  const result=[];const used=new Set();
+  for(const t of titles){
+    // Match by vertical alignment, not by text order. Never reuse a price.
+    const candidates=prices.map((p,i)=>({p,i,d:Math.abs(p.cy-t.cy)})).filter(c=>!used.has(c.i)&&c.d<=Math.max(22,t.height*.95));
+    candidates.sort((a,b)=>a.d-b.d);
+    if(!candidates.length)continue;
+    const best=candidates[0];used.add(best.i);
+    if(result.some(r=>r.original===t.name))continue;
+    result.push({...createOCRItem(t.name,best.p.price,result.length),_y:t.top});
+  }
+  return result.sort((a,b)=>a._y-b._y).map(({_y,...item})=>item).slice(0,40);
 }
 function withTimeout(promise,ms,message){
   let timer;
@@ -111,7 +160,7 @@ async function localScan(sequence){
   await loadOCR();
   if(sequence!==scanSequence)return;
   const languages=$('ocrLanguage').value;
-  let worker=null,raw='';
+  let worker=null,raw='',tsv='';
   const recognizeTask=(async()=>{
     worker=await Tesseract.createWorker(languages,1,{logger:m=>{
       if(sequence!==scanSequence)return;
@@ -119,7 +168,8 @@ async function localScan(sequence){
       else if(m.status)statusText('OCR: '+m.status+' (the first download can take longer)');
     }});
     if(sequence!==scanSequence)return '';
-    const result=await worker.recognize(imageData);
+    const result=await worker.recognize(imageData, {}, {text:true,tsv:true});
+    tsv=result.data.tsv||'';
     return result.data.text||'';
   })();
   try{
@@ -130,7 +180,8 @@ async function localScan(sequence){
     else recognizeTask.then(()=>worker?.terminate().catch(()=>{})).catch(()=>{});
   }
   if(sequence!==scanSequence)return;
-  const items=textToItems(raw);
+  const spatial=spatialOCRItems(tsv);
+  const items=spatial.length?spatial:textToItems(raw);
   if(!items.length)throw new Error('OCR finished, but could not identify priced dishes. Try a clearer image or select the correct menu language.');
   const currency=guessCurrency(raw);
   menu={title:'Imported menu · Basic OCR',original_language:guessLanguage(raw),currency,items};selected={};tab='menu';render();fx();
@@ -171,21 +222,26 @@ async function scan(){
  scanning=true;const sequence=++scanSequence;const btn=$('scanBtn');btn.disabled=true;btn.textContent='Recognizing…';
  try{
    // Prefer configured AI backend when site is served locally/online.
-   let usedBackend=false;
+   let usedBackend=false,backendError='';
    if(location.protocol!=='file:'){
      try{
-       const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),8000);
+       const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),65000);
        let response;try{response=await fetch('/api/scan',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({image:imageData,target_language:lang()}),signal:controller.signal});}finally{clearTimeout(timer)}
        if(response.headers.get('content-type')?.includes('application/json')){
          const data=await response.json();
-         if(response.ok&&Array.isArray(data.items)){
+         if(!response.ok){backendError=(typeof data.detail==='string'?data.detail:'AI service returned '+response.status);}
+         if(response.ok&&Array.isArray(data.items)){ 
            menu={title:data.title||'Imported menu',original_language:data.original_language||'Auto-detected',currency:data.currency||'USD',items:data.items.map((d,i)=>({id:'ai-'+i,original:d.original||'',translations:d.translations||{},descriptions:d.descriptions||{},price:Number(d.price)||0,emoji:'🍽️'}))};
            selected={};statusText(`AI recognized ${menu.items.length} item(s). Confirm every dish and price against the photo.`,'good');setTab('menu');fx();usedBackend=true;
          }
        }
-     }catch(e){/* Fall back to in-browser recognition */}
+     }catch(e){backendError=e.name==='AbortError'?'AI request timed out.':'AI service could not be reached.';}
    }
-   if(!usedBackend)await localScan(sequence);
+   if(!usedBackend){
+     if(backendError)statusText('AI unavailable: '+backendError+' Trying basic OCR…','error');
+     await localScan(sequence);
+     if(backendError)statusText('Basic OCR only: '+backendError+' Some dishes or prices may be missing. Configure OPENAI_API_KEY on Render for full AI recognition.','error');
+   }
  }catch(e){statusText(e.message||'Unable to recognize image. Try again with a clearer photo.','error');}
  finally{scanning=false;btn.disabled=false;btn.textContent='✦ Recognize photo again';}
 }

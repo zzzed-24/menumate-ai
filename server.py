@@ -18,6 +18,10 @@ class ScanPayload(BaseModel):
     image: str = Field(max_length=12_000_000)
     target_language: str = "zh"
 
+@app.get("/api/status")
+def api_status():
+    return {"ai_configured": bool(os.getenv("OPENAI_API_KEY"))}
+
 @app.get("/health")
 def health():
     return {"status": "ok"}
