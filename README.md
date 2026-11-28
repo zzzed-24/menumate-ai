@@ -1,21 +1,15 @@
-# MenuMate AI — Render deployment package
+# MenuMate — Currency Selection & Culinary AI Translation
 
-This package contains the responsive website and FastAPI AI menu scanner.
+This version adds explicit source-currency selection (including an Auto-detect option), target-currency conversion, and a professional culinary translation prompt on the FastAPI backend.
 
-## Publish on Render
-1. Upload these files to the ROOT of a new GitHub repository (e.g. `menumate-ai`).
-2. In Render, select **New > Blueprint** and connect that GitHub repository.
-3. Render will read `render.yaml` to create the Python web service.
-4. Provide `OPENAI_API_KEY` as a **secret environment variable** in Render, not in GitHub or `index.html`.
-5. Confirm the deployment succeeds, then open the Render service URL.
-6. Check `/health` returns `{"status":"ok"}` and upload a test menu image.
+## Deploy to existing Render site
+Upload the files in this ZIP to the root of `zzzed-24/menumate-ai` on GitHub, overwriting the existing files, then commit on `main`. Render is configured to auto-deploy new commits. No API key belongs in GitHub; keep `OPENAI_API_KEY` in Render Environment.
 
-The `starter` plan in `render.yaml` is a paid plan. Review Render's displayed prices before approving creation. If desired, edit the plan according to available options.
+## Test checklist
+1. Upload a menu **without a currency symbol**, e.g. the 9-item starters menu; the source currency should remain unconfirmed until selected.
+2. Choose **CAD** as the menu currency and **CNY** as the converted currency. Dish prices and order subtotal must retain CAD, with CNY estimate below.
+3. Change source currency to USD and verify conversion updates.
+4. Set translation language to Chinese and run AI recognition on the same image. 'Tuna Carpaccio' should be translated as thinly sliced tuna and never beef.
+5. Verify the menu includes all nine dishes and pairs the correct 30,28,24,12,29,29,22,26,24 menu prices.
 
-Notes:
-- No live URL is created by this package. Deployment requires authorization in your hosting account.
-- API usage is billed separately by the OpenAI API provider.
-- The frontend first tries `/api/scan`; when the AI service is unavailable, it may attempt browser-based OCR.
-- Test multiple languages, prices and currency before relying on outputs.
-- Before public launch: add API rate limits and cost caps, image/data retention notice, privacy policy, security monitoring and request-size restrictions.
-- The currency rates shown are the latest provider-published rates, not tick-by-tick FX quotes.
+Rates come from an external rates provider and are latest published, not real-time bank settlement quotes. Menu extraction still requires human verification for unusual typography, ingredients and allergy safety. To change target translation after scanning with AI, re-run recognition.
